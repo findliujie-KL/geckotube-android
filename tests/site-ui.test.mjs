@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../app/src/main/assets/site-ui.js',import.meta.url),'utf8');
+const item=(text,href)=>({textContent:text,hidden:false,style:{setProperty(k,v){this[k]=v}},querySelectorAll:()=>href?[{getAttribute:()=>href}]:[]});
+const open=item('Open App'),account=item('Account'),search=item('Search'),localized=item('Localized app link','intent://youtube.com/#Intent;package=com.google.android.youtube;end'),promo=item('Install');
+let observer;
+const window={};window.top=window;
+const document={querySelectorAll:s=>s.includes('topbar')?[open,account,search,localized]:[promo]};
+vm.runInNewContext(source,{window,document,location:{origin:'https://m.youtube.com',href:'https://m.youtube.com/'},URL,MutationObserver:class{constructor(f){observer=f}observe(){}},setTimeout:f=>f()});
+assert.equal(open.style.display,'none');assert.equal(localized.style.display,'none');assert.equal(promo.style.display,'none');assert.equal(account.style.display,undefined);assert.equal(search.style.display,undefined);
+const later=item('Open App');document.querySelectorAll=s=>s.includes('topbar')?[later,account]:[];observer();assert.equal(later.style.display,'none');
+console.log('Mobile app-promotion suppression tests passed');

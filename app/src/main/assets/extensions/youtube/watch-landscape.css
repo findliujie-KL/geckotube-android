@@ -1,0 +1,154 @@
+/* Only the watch-page recommendation topics; browse-feed filters are separate. */
+ytm-watch ytm-related-chip-cloud-renderer { display: none !important; }
+ytm-watch .related-chips-slot-wrapper { padding-top: 0 !important; }
+ytm-watch .related-chips-slot-wrapper.slot-open { transform: none !important; }
+
+/* YouTube sizes the left video and its flow placeholder independently in the
+   compact landscape layout. Reserve the height of the rendered video. */
+@media (orientation: landscape) and (height < 600px) {
+  @scope (html[data-gt-short-watch]:not(:fullscreen, :has(:fullscreen), [data-htg-browse-pip], [data-htg-native-browse], .harmotube-miniplayer)) {
+    :scope:not([data-gt-show-masthead]) :is(#header-bar, .mobile-topbar-header-background) { display: none !important; }
+    :scope:not([data-gt-show-masthead]) ytm-app#app { padding-top: 0 !important; }
+    ytm-watch .player-size.player-placeholder {
+      box-sizing: border-box !important;
+      height: var(--gt-short-player-height, auto) !important;
+      padding-block: 0 !important;
+    }
+    ytm-slim-video-metadata-section-renderer :is(.ytVideoMetadataViewModelTitle, .slim-video-information-title),
+    ytm-slim-video-metadata-section-renderer :is(.ytVideoMetadataViewModelTitle, .slim-video-information-title) :is(.ytAttributedStringHost, .yt-core-attributed-string) {
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      -webkit-line-clamp: unset !important;
+    }
+  }
+}
+
+/* Remove the mobile masthead and its reserved space in either inner-screen orientation. */
+@media (min-width: 600px) and (min-height: 600px) {
+  @scope (html[data-htg-unfolded-watch]:not(:fullscreen, :has(:fullscreen), [data-htg-browse-pip], [data-htg-native-browse], .harmotube-miniplayer)) {
+    ytm-app > #header-bar, .mobile-topbar-header-background { display: none !important; }
+    ytm-app#app { padding-top: 0 !important; }
+    :scope[data-htg-unfolded-watch] #player-container-id { top: 0 !important; }
+  }
+}
+
+/* Use viewport units because the website owns several intermediate containers. */
+@media (orientation: landscape) and (min-width: 760px) and (min-height: 600px) {
+  @scope (html[data-htg-watch-split]:not(:fullscreen, :has(:fullscreen), [data-htg-browse-pip], [data-htg-native-browse], .harmotube-miniplayer)) {
+    [data-htg-watch-main], :scope[data-htg-watch-split] #player-container-id,
+    :scope[data-htg-watch-split] :is(#player-placeholder, .player-placeholder, .player-container-placeholder) {
+      box-sizing: border-box !important;
+      width: 70vw !important;
+      max-width: 70vw !important;
+      margin-inline: 0 !important;
+    }
+    :scope[data-htg-watch-split] #player-container-id, :scope[data-htg-watch-split] :is(#player-placeholder, .player-placeholder, .player-container-placeholder) {
+      left: 0 !important;
+      right: auto !important;
+      height: 39.375vw !important;
+      min-height: 0 !important;
+      max-height: 75dvh !important;
+      padding-block: 0 !important;
+    }
+    /* The mobile player-size wrapper uses height:0 plus percentage padding.
+       Its aspect padding otherwise computes a second, shorter frame inside ours. */
+    :scope[data-htg-watch-split] #player-container-id > #player.player-size {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #player-cinematics-container, .below-the-player-cinematic-container {
+      display: none !important;
+    }
+    :scope[data-htg-watch-split] #player-container-id { background-color: black !important; }
+    :scope[data-htg-watch-split] #player-container-id #movie_player, :scope[data-htg-watch-split] #player-container-id .html5-video-container,
+    :scope[data-htg-watch-split] #player-container-id video {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      left: 0 !important;
+      top: 0 !important;
+    }
+    :scope[data-htg-watch-split] #player-container-id video { object-fit: contain !important; }
+    [data-htg-watch-rail] {
+      position: fixed !important;
+      inset: var(--htg-rail-top, 48px) 0 0 auto !important;
+      box-sizing: border-box !important;
+      width: 30vw !important;
+      height: auto !important;
+      margin: 0 !important;
+      overflow: hidden auto !important;
+      overscroll-behavior-y: contain;
+    }
+    /* The first card and its media item have collapsing top margins. */
+    [data-htg-watch-rail] > lazy-list > ytm-video-with-context-renderer:first-child,
+    [data-htg-watch-rail] > lazy-list > ytm-video-with-context-renderer:first-child > ytm-media-item {
+      margin-top: 0 !important;
+    }
+    [data-htg-watch-rail] :is(ytm-video-with-context-renderer, ytm-compact-video-renderer, yt-lockup-view-model) {
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+}
+
+/* Keep YouTube's portrait drag surface and inner scroller. Its expanded sheet
+   translates by its own resting offset, so adjust only the collapsed top edge. */
+@media (orientation: portrait) {
+  @scope (html[data-gt-portrait-details]:not(:fullscreen, :has(:fullscreen), [data-htg-browse-pip], [data-htg-native-browse], .harmotube-miniplayer)) {
+    ytm-engagement-panel[data-gt-docked-panel]:has(.video-description-ep-identifier:not(.is-fullscreen)) {
+      top: var(--gt-panel-top) !important;
+    }
+  }
+}
+
+/* The watch document can become scrollable behind YouTube's absolute watch
+   panel. Give the panel its own viewport and preserve the site's close button. */
+@scope (html[data-gt-watch-panel]:not(:fullscreen, :has(:fullscreen), [data-htg-browse-pip], [data-htg-native-browse], .harmotube-miniplayer)) {
+  :scope, body { overflow-y: hidden !important; }
+  ytm-engagement-panel[data-gt-docked-panel] {
+    position: fixed !important;
+    inset: var(--gt-panel-top) 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    box-sizing: border-box;
+    overflow: hidden auto !important;
+    overscroll-behavior-y: contain;
+    background-color: var(--gt-panel-background, var(--yt-spec-base-background, Canvas)) !important;
+  }
+  .engagement-panel-comments-section :is(.engagement-panel-section-list-header-wrapper,
+      .engagement-panel-section-list-header):not(.engagement-panel-section-list-header-wrapper *) {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2;
+    background-color: var(--gt-panel-background, var(--yt-spec-base-background, Canvas)) !important;
+  }
+  @media (orientation: landscape) and (min-width: 760px) and (min-height: 600px) {
+    ytm-engagement-panel[data-gt-docked-panel] { width: 30vw !important; }
+    /* Docked details use the panel as the scroll container. The mobile drag
+       handle and floating duplicate Close belong to the bottom-sheet layout. */
+    [data-gt-docked-panel] .video-description-ep-identifier :is(.engagement-panel-drag-container, yt-floating-button-view-model.ytFloatingButtonViewModelHostSdMobile) {
+      display: none !important;
+    }
+    [data-gt-docked-panel] .video-description-ep-identifier yt-video-title-header-view-model {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 2;
+      background-color: var(--gt-panel-background, var(--yt-spec-base-background, Canvas)) !important;
+    }
+    /* YouTube normally hides this entire watch section behind its sheet.
+       Keep the original details visible beside the docked panel. */
+    :scope[data-htg-watch-split] ytm-watch:is([data-htg-watch-main], :has([data-htg-watch-main])) {
+      display: block !important;
+    }
+    [data-htg-watch-rail] { visibility: hidden !important; }
+  }
+}

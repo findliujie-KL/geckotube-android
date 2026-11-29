@@ -1,0 +1,17 @@
+/* Structural types, never titles or thumbnail shape. CSS covers lazy insertion. */
+html[data-htg-hide-shorts] ytm-reel-shelf-renderer,
+html[data-htg-hide-shorts] ytm-shorts-lockup-view-model,
+html[data-htg-hide-shorts] ytm-reel-item-renderer,
+html[data-htg-hide-shorts] ytm-rich-section-renderer:has(ytm-reel-shelf-renderer, ytm-shorts-lockup-view-model),
+html[data-htg-hide-shorts] ytm-rich-item-renderer:has(a[href^="/shorts/"], a[href^="https://m.youtube.com/shorts/"]),
+html[data-htg-hide-shorts] ytm-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-htg-hide-shorts] ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html[data-htg-hide-shorts] ytm-pivot-bar-item-renderer:has(a[href^="/shorts"]),
+html[data-htg-hide-shorts] ytm-pivot-bar-item-renderer:has([pivot-identifier="shorts"]),
+html[data-htg-hide-shorts] ytm-pivot-bar-item-renderer[pivot-identifier="shorts"],
+html[data-htg-hide-home-posts] ytm-backstage-post-thread-renderer,
+html[data-htg-hide-home-posts] ytm-backstage-post-renderer,
+html[data-htg-hide-home-posts] ytm-rich-item-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer),
+html[data-htg-hide-home-posts] ytm-rich-section-renderer:has(ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer) {
+  display: none !important;
+}

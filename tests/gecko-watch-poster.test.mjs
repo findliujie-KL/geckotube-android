@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const source=readFileSync(new URL('../app/src/main/assets/extensions/youtube/watch-poster.js',import.meta.url),'utf8');
+const window={addEventListener(){}}; window.top=window;
+const location=new URL('https://m.youtube.com/watch?v=abcdefghijk');
+let tick, frame, native=false;
+const video={readyState:2,videoWidth:100,paused:false,getVideoPlaybackQuality:()=>({totalVideoFrames:0}),
+  requestVideoFrameCallback:fn=>(frame=fn,1),cancelVideoFrameCallback(){}};
+const player={getBoundingClientRect:()=>({x:0,y:48,width:400,height:225}),querySelector:()=>video};
+const document={hidden:false,getElementById:()=>player,querySelector:()=>null};
+const env={window,location,URL,document,innerWidth:400,setInterval:fn=>(tick=fn,1),clearInterval(){}};
+vm.runInNewContext(source,env);
+const messages=[];
+const port={postMessage:msg=>messages.push(msg)};
+const configure=id=>env.GeckoTubePoster.configure(id,port,()=>native);
+configure('differentID');
+assert.equal(messages.length,0);
+configure('abcdefghijk');
+assert.equal(messages[0].event,'layout');
+assert.equal(messages[0].region.y,48);
+native=true;
+frame();
+assert.equal(messages.length,1,'browser callbacks cannot release an owned native frame');
+native=false;
+tick(); frame();
+assert.deepEqual(Object.keys(messages.at(-1)).sort(),['event','id','type']);
+assert.equal(messages.at(-1).event,'frame');
+configure('abcdefghijk');
+document.hidden=true;
+tick();
+assert.equal(messages.at(-1).event,'cancel');

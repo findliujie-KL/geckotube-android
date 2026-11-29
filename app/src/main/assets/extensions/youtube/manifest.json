@@ -1,0 +1,64 @@
+{
+  "manifest_version": 2,
+  "name": "GeckoTube YouTube UI",
+  "version": "3.70",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-ui@harmotube.local"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://m.youtube.com/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content-filters.js",
+        "browser-codec.js",
+        "anti-translate.js",
+        "browser-background.js",
+        "site-ui.js",
+        "browser-video-presentation.js",
+        "legacy/miniplayer-navigation.js",
+        "watch-poster.js",
+        "feed-navigation.js",
+        "channel-navigation.js",
+        "website-home.js",
+        "home-settings.js",
+        "menu-settings.js",
+        "you-account-hide.js",
+        "website-back.js",
+        "feed-start.js",
+        "browser-browse-pip.js",
+        "native-inline.js",
+        "native-extras.js",
+        "fullscreen-state.js",
+        "hdr-bridge.js",
+        "watch-landscape.js",
+        "watch-comments.js",
+        "watch-recommendations.js",
+        "page-read-ahead.js",
+        "bottom-navigation.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "css": [
+        "fullscreen-video.css",
+        "browser-video-presentation.css",
+        "bottom-navigation.css",
+        "you-account-hide.css",
+        "content-filters.css",
+        "watch-landscape.css"
+      ]
+    }
+  ],
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "nativeMessagingFromContent"
+  ],
+  "web_accessible_resources": [
+    "anti-translate/*.js"
+  ]
+}

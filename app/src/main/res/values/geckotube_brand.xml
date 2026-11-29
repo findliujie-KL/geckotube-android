@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">GeckoTube</string>
+    <color name="geckotube_launcher_background">#EB0030</color>
+</resources>

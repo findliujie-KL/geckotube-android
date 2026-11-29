@@ -1,0 +1,19 @@
+/* Scoped to the retained watch document, never the browsing document. */
+html.harmotube-miniplayer,html.harmotube-miniplayer body {overflow:hidden!important;background:#000!important;}
+html.harmotube-miniplayer body {visibility:hidden!important;}
+html.harmotube-miniplayer #movie_player {visibility:visible!important;}
+html.harmotube-miniplayer #movie_player {
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ min-height:0!important;max-height:none!important;z-index:2147483647!important;background:#000!important;
+}
+html.harmotube-miniplayer #movie_player .html5-video-container,
+html.harmotube-miniplayer #movie_player video {
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;transform:none!important;
+ object-fit:contain!important;object-position:center!important;
+}
+/* Native overlay supplies transport; retain YouTube captions and ad presentation. */
+html.harmotube-miniplayer #movie_player .ytp-chrome-bottom,
+html.harmotube-miniplayer #movie_player .ytp-chrome-top {display:none!important;}
+
+html.harmotube-miniplayer .harmotube-mini-ancestor {transform:none!important;contain:none!important;overflow:visible!important;}

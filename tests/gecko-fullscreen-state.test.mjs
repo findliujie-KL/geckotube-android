@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+const code=readFileSync(new URL('../app/src/main/assets/extensions/youtube/fullscreen-state.js',import.meta.url),'utf8');
+const events={},sent=[];const document={fullscreenElement:null,visibilityState:'visible',addEventListener:(k,f)=>events[k]=f};
+const window={addEventListener:(k,f)=>events[k]=f};window.top=window;
+const context={window,document,location:{origin:'https://m.youtube.com',href:'https://m.youtube.com/watch?v=fixture'}};
+vm.runInNewContext(code,context);const api=context.HarmoFullscreenState;api.setSender(m=>sent.push(m));
+assert.equal(sent.at(-1).fullscreen,false);
+document.fullscreenElement={};events.fullscreenchange();assert.equal(sent.at(-1).fullscreen,true);
+document.fullscreenElement=null;events.fullscreenchange();assert.equal(sent.at(-1).fullscreen,false);
+document.visibilityState='hidden';events.visibilitychange();assert.equal(sent.at(-1).visible,false);
+context.location.href='https://m.youtube.com/';events.pageshow();assert.equal(sent.at(-1).from,context.location.href);
+api.setSender(null);const count=sent.length;events.fullscreenchange();api.report();assert.equal(sent.length,count);
+const sub={...context,window:{top:{}}};vm.runInNewContext(code,sub);assert.equal(sub.HarmoFullscreenState,api,'subframe does not install a reporter');
+console.log('Fullscreen state: document truth, visibility, restored pages and disconnect passed');

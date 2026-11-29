@@ -1,0 +1,14 @@
+{
+  "name": "geckotube-android",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "description": "GeckoTube Android browser and portable playback regression suite",
+  "engines": {
+    "node": ">=24.3.0"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "export:browser": "node scripts/export-browser.mjs"
+  }
+}

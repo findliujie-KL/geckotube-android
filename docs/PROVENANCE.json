@@ -1,0 +1,89 @@
+{
+  "sourceProject": "HarmoTube for HarmonyOS (formerly FoldTube)",
+  "sourceVersion": "0.1.20",
+  "sourceCommit": "67576a2f0544fbfffe835af85030d716367ad836",
+  "importedOn": "2026-10-22",
+  "sourceFiles": [
+    {
+      "source": "FoldTube/entry/src/main/ets/services/PlaybackPolicy.ets",
+      "sha256": "80684f35b3975f9d337039fbee2e10b16c67aad4b07603143fa3e2876db6bf47"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/services/PlaybackNavigation.ets",
+      "sha256": "e0021eda3216092e98e0d72e401a8e19189353ad906cacc49f1146a5ed8d97b6"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/services/BrowserPlaybackGuard.ets",
+      "sha256": "13e0eee9cf9373e7f1adbeaf95f256db8808b0e47fe41bb83274171dd4397a8f"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/services/BrowserMiniplayer.ets",
+      "sha256": "66baa6fad01cb6876649ddf35c5a1602e879f7d4d5b7d0e4eb323b8011338f04"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/services/YouTubeResolver.ets",
+      "sha256": "254bc4caf23e712616a863e9d098fb2253f265872acbcfc6871601a8aea2ec5d"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/services/YouTubeHistory.ets",
+      "sha256": "934e895e402f90c3140b726bb60a5eea968b7c3eb0f90b7edd839289cdf53b18"
+    },
+    {
+      "source": "FoldTube/entry/src/main/ets/pages/Index.ets",
+      "sha256": "f94e3286e6a66c4bd0a45d6eb3417ead12b17c596f8b9d7f6343af4f7ebd993f"
+    },
+    {
+      "source": "FoldTube/tests/interactions.test.mjs",
+      "sha256": "f0c035d075d8bb336744c9e5c4814e401d05fbec21fce637ca5d706fc902226d"
+    },
+    {
+      "source": "FoldTube/tests/policy.test.mjs",
+      "sha256": "eda73d4d01360598a7ccf42a0e2465208cebbd7e44263ab57aa623b698199a8d"
+    },
+    {
+      "source": "FoldTube/tests/captions.test.mjs",
+      "sha256": "41f24256f2e93db048e56775d046f3885ac5d2cbc195d00e125978c716c7e220"
+    },
+    {
+      "source": "FoldTube/tests/navigation.test.mjs",
+      "sha256": "fe80cd60a0f804bbdcd23c6077f34f08437bbb0c4be08d5f2e1a8299861f9377"
+    },
+    {
+      "source": "FoldTube/tests/history.test.mjs",
+      "sha256": "434419b34fe3372a949d832c720eb80e21ddf4238056817066f62630eb30bf1f"
+    },
+    {
+      "source": "FoldTube/tests/controls.test.mjs",
+      "sha256": "e4a9c34bab2e2863cef446bc47505cca4a9bad0594d2e7c3d3b05f19cc5d3f50"
+    },
+    {
+      "source": "FoldTube/tests/miniplayer.test.mjs",
+      "sha256": "1bbff7f3ffe598179ce8286ded12d3f62327bbd3354800d71256d9acc8ecb38b"
+    },
+    {
+      "source": "docs/DEVELOPMENT.md",
+      "sha256": "8a3158c295a4fd133142c136ef07f804f960f014c15b9dc2fc9ec6e85ce3ab1c"
+    },
+    {
+      "source": "CHANGELOG.md",
+      "sha256": "dee8b1623535b2b049ff84df998e1247ace735617adacdff163af77922206130"
+    },
+    {
+      "source": "FoldTube/THIRD_PARTY_NOTICES.md",
+      "sha256": "ca75f830109c21353a65d9bde1376ebfd8d83905be8b4f820585a6280d206caf"
+    }
+  ],
+  "adaptations": [
+    ".ets services converted to .ts",
+    "HTTP transport and browser script controller abstracted",
+    "Tests retargeted; UI-specific fullscreen assertions excluded",
+    "Selected controller methods retained as reference only",
+    "Local wireless debugging endpoint omitted from historical notes"
+  ],
+  "excluded": [
+    "HarmonyOS app UI/build/signing configuration",
+    "native libraries and vendored player",
+    "private probes, media, captures and account data",
+    "source Git repository/history and all build outputs"
+  ]
+}

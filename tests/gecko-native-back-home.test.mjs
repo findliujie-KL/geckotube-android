@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const root=new URL('../app/src/main/java/com/harmotube/android/',import.meta.url);
+const main=readFileSync(new URL('MainActivity.kt',root),'utf8');
+const home=main.slice(main.indexOf('    private fun home(){'),main.indexOf('    private fun scrollFeedToTop(){'));
+const back=main.slice(main.indexOf('    private fun backAfterWebsite(){'),main.indexOf('        if(fullscreen.onBackPressed())return'));
+assert.match(home,/canPip\(\) && inlineNative.requestNativeBrowsePip\(true\)\)return/);
+assert.match(home,/stopNativeAndShowHome\(\);return/);
+assert.match(back,/!inlineNative.canPip\(\) \|\| !requestGestureNativePip\(\)\)stopNativeAndShowHome\(\)/);
+assert.doesNotMatch(home+back,/picture-in-picture is not ready/);
+const fallback=home.slice(home.indexOf('private fun stopNativeAndShowHome'));
+assert.ok(fallback.indexOf('inlineNative.stop(false)')<fallback.indexOf('app.retainedHome.showHome('),'stop without browser autoplay before navigating');
+assert.match(fallback,/if\(!app.retainedHome.showHome\(\)\)\{/);
+assert.doesNotMatch(fallback,/requestNativeBrowsePip|canBrowsePip|stop\(true\)/);
+assert.match(back,/inlineNative.expanded\)inlineNative.fullscreen\(false\)/);
+assert.match(back,/inlineNative.browsingPip/);
+console.log('Native Back/Home: failed admission reaches retained Home after stopping audio; fullscreen and active PiP remain first');
+
+const request=main.slice(main.indexOf('private fun requestBrowsePip('),main.indexOf('private fun requestClonePip('));
+assert.match(request,/getBoolean\("pip_gesture_home",false\)/);
+assert.match(request,/trigger in listOf\(PipDiagnostics.Trigger.Back,PipDiagnostics.Trigger.Drag\)/);
+assert(request.indexOf('deferHomeForPip(forceRoot=false)')<request.indexOf('app.clonePip.request('));
+assert.match(request,/if\(goHome && !accepted\)app.retainedHome.pipClosed\(\)/);
+assert.doesNotMatch(request,/showHome\(/,'navigation waits for existing successful PiP callback');
+
+assert.doesNotMatch(main,/coverPipHomeTransition|pipHomeCoverJob/,'no blank transition cover');
+const retained=readFileSync(new URL('RetainedHome.kt',root),'utf8');
+assert.match(retained,/app.clonePip.ready && homeAfterPip!=null/,'do not leave source before clone readiness');
+const clone=readFileSync(new URL('GeckoClonePip.kt',root),'utf8');
+assert(clone.indexOf('gate.complete(request)')<clone.indexOf('app.retainedHome.pipReadyForHome()'));
+assert(clone.indexOf('app.retainedHome.pipReadyForHome()')<clone.indexOf('app.hdr.browsePipCommand(info.tabId,"enter")'),'request Home before source feed collapse');
+const native=readFileSync(new URL('NativeInlineHost.kt',root),'utf8');
+const attach=native.slice(native.indexOf('fun attachBrowsePip('),native.indexOf('fun browsePipShown('));
+assert(attach.indexOf('PlayerView.switchTargetView')<attach.indexOf('app.retainedHome.showHome('));
+assert.doesNotMatch(attach,/\.(?:pause|play)\(|loadUrl\(/);
+
+assert.match(main,/requestNativeBrowsePip\(goHome,forceRoot=false\)/);
+assert.match(retained,/fun deferHomeForPip\(forceRoot:Boolean=true\)/,'explicit Home keeps root destination');
+assert.match(retained,/showHome\(forceRoot=homeAfterPipForceRoot\)/);
+assert.match(attach,/showHome\(forceRoot=homeAfterPipForceRoot\)/);

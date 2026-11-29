@@ -1,0 +1,20 @@
+{
+  "upstream": "https://github.com/zpix1/yt-anti-translate",
+  "revision": "f960d74fb628d214fcb1f619a98bc2b613c2b468",
+  "version": "1.20.5",
+  "files": [
+    "global.js",
+    "background.js",
+    "background_description.js",
+    "background_notifications.js",
+    "content_channelbranding.js"
+  ],
+  "patches": [
+    "License header on imported modules",
+    "Watch title also matches the mobile video metadata view model heading",
+    "global.js guards missing chrome before fallback",
+    "channelbranding module uses page-local HTG settings adapter",
+    "Initial title/description/channel pass for documents already loaded"
+  ],
+  "excluded": "app/src/mobile-audio/background_mobile_audio.js is NOT copied; original audio/caption policy is authored by HTG."
+}

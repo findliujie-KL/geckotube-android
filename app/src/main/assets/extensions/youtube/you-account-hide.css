@@ -1,0 +1,21 @@
+/* Scoped to You; leave the site's navigation and section headers usable. */
+html[data-htg-you-page] .ytPageHeaderViewModelFlexibleActions,
+html[data-htg-you-page] button-view-model:has(> a[href^="https://myaccount.google.com/"]),
+html[data-htg-you-page] a[href^="https://myaccount.google.com/"] {
+  display: none !important;
+}
+
+/* Your videos uses the account channel's /videos link; hide other action rows. */
+html[data-htg-you-page] ytm-compact-link-renderer:not(:has(> a[href^="/channel/"][href*="/videos"], > a[href^="/@"][href*="/videos"], > a[href^="https://studio.youtube.com/"])) {
+  display: none !important;
+}
+
+/* Use the existing horizontal scroller and cards, with two rows per column. */
+html[data-htg-you-page] ytm-horizontal-card-list-renderer:has(a[href^="/feed/history"]) .horizontal-card-list-cards,
+html[data-htg-you-page] ytm-horizontal-card-list-renderer:has(a[href^="/feed/playlists"]) .horizontal-card-list-cards {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, max-content);
+  grid-auto-columns: max-content;
+  align-items: start;
+}

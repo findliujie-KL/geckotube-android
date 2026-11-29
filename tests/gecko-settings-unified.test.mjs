@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=n=>readFileSync(new URL('../app/src/main/java/com/harmotube/android/'+n,import.meta.url),'utf8');
+const main=read('MainActivity.kt'), inline=read('NativeInlineHost.kt');
+assert.match(main,/canBrowserPip\(forBrowsing=true\)/);
+assert.match(main,/setAutoEnterEnabled\(canBrowserPip\(\)\)/);
+assert.match(inline,/setAutoEnterEnabled\(!browsingPip && prefs.getBoolean\("native_pip",true\) && canPip\(\)\)/);
+assert.match(inline,/fun userLeave\(\)\{if\(browsingPip \|\| !prefs.getBoolean\("native_pip",true\)\)return/);
+assert.doesNotMatch(inline.split('fun canPip()=')[1].split('\n')[0],/native_pip/);
+assert.doesNotMatch(main,/toggle\("(?:Gecko video-only|Inline native|Legacy browser|SDR in native|Browser background|Native background|Native picture)/);
+assert.match(read('HarmoApplication.kt'),/PlaybackSettings\(getSharedPreferences\("settings",0\)\).initialize\(\)[\s\S]*media.start\(\)/);
+assert.match(read('NativePlaybackService.kt'),/setBufferDurationsMs\(15000,45000,4000,8000\)/);
+console.log('Unified settings: automatic versus browsing PiP gates, retired switches and unchanged buffer targets passed');

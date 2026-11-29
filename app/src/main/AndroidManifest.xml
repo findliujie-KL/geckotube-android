@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <application android:name=".HarmoApplication" android:label="@string/app_name" android:icon="@drawable/ic_launcher" android:theme="@style/AppTheme" android:allowBackup="false" android:enableOnBackInvokedCallback="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+  <service android:name=".GeckoMediaService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+  <service android:name=".NativePlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+  <activity android:name=".NativeHdrActivity" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:launchMode="singleTop" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"/>
+  <activity android:name=".NativeBrowsePipActivity" android:exported="false" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:launchMode="singleTask" android:taskAffinity="${applicationId}.nativepip" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+  <activity android:name=".BrowserPipActivity" android:exported="false" android:supportsPictureInPicture="true" android:resizeableActivity="true" android:launchMode="singleTask" android:taskAffinity="${applicationId}.browserpip" android:excludeFromRecents="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+  <activity android:name=".MainActivity" android:supportsPictureInPicture="true" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" android:resizeableActivity="true" android:launchMode="singleTask">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity>
+ </application>
+</manifest>

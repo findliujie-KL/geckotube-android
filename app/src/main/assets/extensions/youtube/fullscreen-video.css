@@ -1,0 +1,21 @@
+/* YouTube can retain inline video dimensions after its outer player enters fullscreen.
+   Scope every override to DOM fullscreen; inline/miniplayer layout remains site-owned. */
+:fullscreen #movie_player .html5-video-container,
+#movie_player:fullscreen .html5-video-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+:fullscreen #movie_player .html5-video-container > video,
+#movie_player:fullscreen .html5-video-container > video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
